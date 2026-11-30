@@ -1,3 +1,4 @@
+<?php $error = $_GET['error'] ?? ''; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,8 +20,11 @@
 
   <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="#">
+      <a class="navbar-brand fw-semibold" href="borrowing_log.php">
         <i class="bi bi-box-seam me-2"></i>Equipment Lending
+      </a>
+      <a href="borrowing_log.php" class="btn btn-light btn-sm">
+        <i class="bi bi-list-ul me-1"></i>View Log
       </a>
     </div>
   </nav>
@@ -40,6 +44,10 @@
               <p class="text-muted mb-0">Fill in the details below to request equipment.</p>
             </div>
 
+            <?php if ($error !== ''): ?>
+              <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
+
             <form action="save_request.php" method="POST">
 
               <div class="mb-3">
@@ -47,7 +55,7 @@
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
                   <input type="text" class="form-control" name="student-id" id="student_id"
-                         placeholder="e.g. 2024-00123" required>
+                         maxlength="20" placeholder="e.g. 2024-00123" required>
                 </div>
               </div>
 
@@ -56,7 +64,7 @@
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-tools"></i></span>
                   <input type="text" class="form-control" name="equipment-name" id="equipment-name"
-                         placeholder="e.g. Projector, Laptop, HDMI cable" required>
+                         maxlength="100" placeholder="e.g. Projector, Laptop, HDMI cable" required>
                 </div>
               </div>
 
@@ -78,7 +86,7 @@
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg w-100 fw-semibold">
-                <i class="bi bi-send me-2"></i><a href="borrowing_log.php" class="text-white text-decoration-none">Submit</a>
+                <i class="bi bi-save me-2"></i>Save
               </button>
 
               <p class="text-center text-muted small mt-3 mb-0">

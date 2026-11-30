@@ -1,18 +1,15 @@
 <?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$db = "lab_borrowing";
 
-    $host = "localhost";
-    $username = "root";
-    $password = "";
-    $db = "lab_borrowing";
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-    $conn = mysqli_connect($host, $username, $password, $db);
-
-    try{
-        if(!$conn){
-            throw new Exception("Connection failed: " . mysqli_connect_error());
-        }
-    } catch(Exception $e){
-        echo $e->getMessage();
-    }
-
-    ?>
+try {
+    $conn = new mysqli($host, $username, $password, $db);
+    $conn->set_charset("utf8mb4");
+} catch (mysqli_sql_exception $e) {
+    http_response_code(500);
+    exit("Database connection failed. Import lab_borrowing.sql in phpMyAdmin and check config.php.");
+}

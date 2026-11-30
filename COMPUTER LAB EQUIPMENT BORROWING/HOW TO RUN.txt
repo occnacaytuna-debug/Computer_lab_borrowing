@@ -1,1 +1,17 @@
-E IMPORT LANG ANG DATABASE KUNG GUSTO NINYU E RUN SALAMAT AND OK !!!1
+HOW TO RUN (this computer)
+
+XAMPP is installed at D:\xampp. Start MySQL in the XAMPP Control Panel if it is
+not already running. The lab_borrowing database has already been imported, so
+you do not need to import lab_borrowing.sql again.
+
+To run this project directly from its folder:
+
+1. Open PowerShell.
+2. Run:
+   & 'D:\xampp\php\php.exe' -S 127.0.0.1:8001 -t 'C:\Users\RSPWN\PHP-ACTIVITY\COMPUTER LAB EQUIPMENT BORROWING'
+3. Keep that PowerShell window open while using the app.
+4. Open http://127.0.0.1:8001/borrow.php in your browser.
+5. Press Ctrl+C in PowerShell to stop the server.
+
+The database settings are in config.php. The default XAMPP settings are user
+root with an empty password.
